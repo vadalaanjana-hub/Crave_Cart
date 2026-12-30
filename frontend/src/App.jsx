@@ -50,6 +50,10 @@ export default function App() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
 
+  const imgSrc = item.image?.startsWith("http")
+  ? item.image
+  : `${API}${item.image}`;
+
   // API REQUEST FUNCTION
   async function request(path, options = {}) {
     const response = await fetch(`${API}${path}`, {

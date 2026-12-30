@@ -10,6 +10,7 @@ app.use(express.json());
 app.get("/", (req, res) => res.send("CraveCart API is running 🍔"));
 app.use("/api/menu", menuRoutes);
 app.use("/api/orders", orderRoutes);
+app.use("/images", express.static("public/images"));
 
 app.use((err, req, res, next) => {
   console.error(err);
