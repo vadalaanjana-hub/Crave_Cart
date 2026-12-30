@@ -13,10 +13,22 @@ import {
 import "./style.css";
 
 const API = "https://crave-cart-t3vi.onrender.com";
+const FRONTEND_URL = window.location.origin;
+
+const DEFAULT_IMAGE = `${FRONTEND_URL}/images/food-placeholder.jpg`;
+
+const getImageUrl = (image) => {
+  if (!image) return DEFAULT_IMAGE;
+
+  if (image.startsWith("http://") || image.startsWith("https://")) {
+    return image;
+  }
+
+  return `${FRONTEND_URL}/${image.replace(/^\/+/, "")}`;
+};
 
 const money = (n) => `₹${Number(n).toFixed(0)}`;
 
-const DEFAULT_IMAGE = "/images/food-placeholder.jpg";
 
 const blank = {
   name: "",
