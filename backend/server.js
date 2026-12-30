@@ -4,7 +4,7 @@ import menuRoutes from "./routes/menuRoutes.js";
 import orderRoutes from "./routes/orderRoutes.js";
 
 const app = express();
-app.use(cors({ origin: ["https://crave-cart-iqgm-eta.vercel.app"], methods: ["GET","POST","PUT","PATCH","DELETE"] }));
+app.use(cors({ origin: ["https://crave-cart-iqgm-eta.vercel.app/api"], methods: ["GET","POST","PUT","PATCH","DELETE"] }));
 app.use(express.json());
 
 app.get("/", (req, res) => res.send("CraveCart API is running 🍔"));
